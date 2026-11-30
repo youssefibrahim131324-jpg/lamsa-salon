@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة لمسة</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--cream)}.wrap{max-width:1100px;margin:auto;padding:24px 5vw 80px}
+.bar{display:flex;align-items:center;gap:16px;margin-bottom:22px}.bar h1{font-size:38px}.sp{flex:1}
+.tabs2{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.kp div{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px}.kp b{font:700 34px/1 Amiri;color:var(--clay2);display:block}.kp span{font-size:13px;color:var(--mut)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+.card .t{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.card h4{font-size:24px}.ref{font:700 16px Readex;color:var(--clay);direction:ltr}
+.chip{display:inline-block;border-radius:20px;padding:0 12px;font-size:12px;font-weight:600;background:var(--sand)}.chip.new{background:#f9ddd4;color:#8a2c19}.chip.scheduled{background:#dcebd2;color:#3e6330}.chip.contacted{background:#fbe8b8;color:#7a5200}
+.card p{margin:2px 0;font-size:14px;color:#5a4a41}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts select{width:auto;margin:0;padding:6px 10px}.acts .btn{padding:6px 16px;font-size:13px}.btn.o{background:transparent;color:var(--clay);border:1.5px solid var(--clay)}
+.notes{margin-top:8px;font-size:13px;border-top:1px dashed var(--line);padding-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;margin-bottom:18px}th{background:var(--sand);text-align:right;padding:8px 12px;font-size:13px}td{padding:6px 12px;border-top:1px solid var(--line)}td input{width:100px;padding:6px 10px;margin:0}
+.login{max-width:380px;margin:12vh auto;background:var(--paper);border:1.5px solid var(--ink);border-radius:24px;padding:30px;box-shadow:10px 10px 0 var(--blush)}
+.fl{display:flex;gap:8px;margin-bottom:14px}.fl input,.fl select{margin:0;width:auto;flex:1}
+@media(max-width:700px){.bar{flex-wrap:wrap;gap:8px}.bar h1{font-size:28px}.kp{grid-template-columns:1fr 1fr}.kp div{min-width:0;padding:10px 12px}body{overflow-x:hidden}main,.wrap{max-width:100vw}.card{min-width:0;padding:14px}.card h4,.card p,.card .t{overflow-wrap:anywhere;word-break:break-word;min-width:0}.tbl{overflow-x:auto}table{display:block;overflow-x:auto;white-space:nowrap}td input{width:90px}.acts select{max-width:100%}.fl{flex-wrap:wrap}.fl input,.fl select{min-width:0;flex:1 1 100%}}
+
+/* v8 admin art direction */
+html{min-height:100%}body{min-height:100vh;background-attachment:fixed;background:radial-gradient(circle at 90% -10%,#f3d2c3 0,transparent 40%),radial-gradient(circle at 0 30%,#e9ddc9 0,transparent 35%),var(--cream)}
+.hd{position:relative;overflow:hidden;border-radius:28px;padding:26px 30px;margin-bottom:20px;color:#fff;background:linear-gradient(135deg,#c8654d,#8f3f2d 70%);display:flex;align-items:center;gap:16px;box-shadow:8px 8px 0 var(--blush)}
+.hd:before{content:"لمسة";position:absolute;inset-inline-start:-10px;bottom:-60px;font:700 190px/1 Amiri,serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25);pointer-events:none}
+.hd:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);inset-inline-end:-60px;top:-90px}
+.hd h1{font:700 40px/1.1 Amiri,serif;margin:0;position:relative;z-index:1}.hd small{display:block;font:400 13px Readex;opacity:.85;margin-top:4px}
+.hd .btn{position:relative;z-index:1;background:#fff;color:var(--clay2)}.hd .btn.o{background:transparent;color:#fff;border-color:#fff}
+.kp div{position:relative;overflow:hidden;box-shadow:4px 4px 0 var(--sand);transition:.2s}.kp div:hover{transform:translateY(-3px);box-shadow:6px 8px 0 var(--blush)}
+.kp div:before{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--blush);opacity:.5}
+.kp div:nth-child(2):before{background:#fbe8b8}.kp div:nth-child(3):before{background:#d7e3c9}.kp div:nth-child(4):before{background:#cfe0dc}
+.kp b{position:relative;font-size:38px}.kp span{position:relative}
+.tabs2 .tab{border-radius:30px;border:1.5px solid var(--line);background:var(--paper);padding:6px 22px;font:600 14px Readex;cursor:pointer;transition:.2s}.tabs2 .tab.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.card{position:relative;border-inline-start:6px solid var(--blush);transition:.2s;animation:ain .4s both}.card:hover{transform:translateX(-3px);box-shadow:0 8px 20px rgba(143,63,45,.1)}
+.card:has(.chip.new){border-inline-start-color:var(--clay)}.card:has(.chip.scheduled){border-inline-start-color:#7d8d6d}.card:has(.chip.contacted){border-inline-start-color:#d9a24f}
+@keyframes ain{from{opacity:0;transform:translateY(10px)}}
+.card h4{font:700 26px Amiri,serif}.card .t b{font:700 22px Amiri;color:var(--clay2)}
+.login{position:relative;box-shadow:12px 12px 0 var(--blush);overflow:hidden}.login:before{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#e0a58f,#b4553f);opacity:.9}
+.login h2{position:relative;font:700 32px Amiri,serif;margin-top:0}
+table{box-shadow:4px 4px 0 var(--sand);border:1.5px solid var(--line)}tr:hover td{background:#fbf1e8}
+@media(max-width:700px){.hd{padding:20px;flex-wrap:wrap;border-radius:22px}.hd h1{font-size:30px}.hd:before{font-size:120px}}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SL={new:'جديد',contacted:'تم التواصل',scheduled:'ميعاد متفق عليه',done:'اتنفذ',declined:'اعتذرنا',cancelled:'ملغي'};const W={am:'صباحًا',noon:'بعد الظهر',pm:'مساءً'};
+async function api(u,b){const r=await fetch(u,b!==undefined?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'خطأ');return j}
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)};
+let tab='req',filter='',q='';
+async function boot(){const s=await api('/api/admin/status');if(s.needsSetup)return setup();if(!s.authed)return login();main()}
+function setup(){$('#app').innerHTML=`<form class="login" id="f"><h2>الإعداد الأول</h2><p class="mut">اختاري كلمة سر للإدارة (٨ حروف على الأقل). مفيش كلمة سر افتراضية.</p><label>كلمة السر<input type="password" id="pw" autocomplete="new-password"></label><p class="err" id="er" hidden></p><br><button class="btn wide">إنشاء</button></form>`;$('#f').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin/setup',{password:$('#pw').value});await api('/api/admin/login',{password:$('#pw').value});main()}catch(x){$('#er').hidden=false;$('#er').textContent=x.message}}}
+function login(){$('#app').innerHTML=`<form class="login" id="f"><h2>دخول الإدارة</h2><label>كلمة السر<input type="password" id="pw" autocomplete="current-password"></label><p class="err" id="er" hidden></p><br><button class="btn wide">دخول</button></form>`;$('#f').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin/login',{password:$('#pw').value});main()}catch(x){$('#er').hidden=false;$('#er').textContent=x.message}}}
+async function main(){const o=await api('/api/admin/overview');const c=o.counts;
+$('#app').innerHTML=`<div class="hd"><div><h1>إدارة لمسة</h1><small>الطلبات والأسعار والسعة في مكان واحد</small></div><span class="sp"></span><a class="btn sm" href="/api/admin/requests.xlsx">Excel</a><button class="btn sm o" id="lo">خروج</button></div>
+<div class="kp"><div><b>${c.new||0}</b><span>طلبات جديدة</span></div><div><b>${(c.contacted||0)+(c.scheduled||0)}</b><span>قيد التنسيق</span></div><div><b>${o.pipeline.toLocaleString('en-US')}</b><span>قيمة الطلبات المفتوحة (ج)</span></div><div><b>${o.done.toLocaleString('en-US')}</b><span>اتنفذ (ج)</span></div></div>
+<div class="tabs2"><button class="tab ${tab=='req'?'on':''}" data-t="req">الطلبات</button><button class="tab ${tab=='cfg'?'on':''}" data-t="cfg">الأسعار والسعة</button></div><div id="pane"></div>`;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;main()});$('#lo').onclick=async()=>{await api('/api/admin/logout',{});location.reload()};
+tab=='req'?await reqs():cfg(o)}
+async function reqs(){const {requests}=await api(`/api/admin/requests?status=${filter}&q=${encodeURIComponent(q)}`);
+$('#pane').innerHTML=`<div class="fl"><input id="q" placeholder="بحث بالاسم أو الموبايل أو الرقم" value="${esc(q)}"><select id="st"><option value="">كل الحالات</option>${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${k==filter?'selected':''}>${v}</option>`).join('')}</select></div>`+(requests.map(r=>`<div class="card"><div class="t"><h4>${esc(r.name)}</h4><span class="ref">${esc(r.ref)}</span><span class="chip ${r.status}">${SL[r.status]}</span><span class="sp"></span><b>${r.total.toLocaleString('en-US')} ج</b></div><p>${esc(r.day)} · ${W[r.win]} · ${esc(r.area_name)} · <span dir="ltr">${esc(r.phone)}</span></p><p>${esc(r.address)}</p><p>${r.items.map(i=>esc(i.name)).join(' + ')} (${r.minutes} د)${r.notes?' · ملاحظة: '+esc(r.notes):''}</p><div class="acts"><select data-s="${r.id}">${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${k==r.status?'selected':''}>${v}</option>`).join('')}</select><button class="btn o" data-n="${r.id}">+ ملاحظة</button></div><div class="notes" id="n${r.id}" hidden></div></div>`).join('')||'<p class="mut">مفيش طلبات.</p>');
+$('#q').onchange=e=>{q=e.target.value;main()};$('#st').onchange=e=>{filter=e.target.value;main()};
+document.querySelectorAll('[data-s]').forEach(s=>s.onchange=async()=>{try{await api(`/api/admin/requests/${s.dataset.s}/status`,{status:s.value});toast('اتحدّث');main()}catch(x){toast(x.message);main()}});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{const id=b.dataset.n;const box=$('#n'+id);box.hidden=false;const t=prompt('الملاحظة؟');if(t){try{await api(`/api/admin/requests/${id}/notes`,{body:t})}catch(x){toast(x.message)}}const {notes}=await api(`/api/admin/requests/${id}/notes`);box.innerHTML=notes.map(n=>`<div>${esc(n.body)} <small class="mut">${esc(n.created_at.slice(0,16).replace('T',' '))}</small></div>`).join('')||'مفيش ملاحظات'})}
+function cfg(o){$('#pane').innerHTML=`<div class="card"><b>عدد الفرق في كل فترة (سعة الطلبات)</b><div class="fl" style="margin-top:8px"><input id="tm" type="number" min="1" max="10" value="${o.teams}"><button class="btn sm" id="tms">حفظ</button></div><p class="mut small">دي القيمة اللي بتحدد عدد الطلبات المسموح بيها في كل فترة. تغييرها بيأثر على الطلبات الجديدة بس.</p></div>
+<table><tr><th>الخدمة</th><th>القسم</th><th>السعر (ج)</th><th>ظاهرة</th><th></th></tr>${o.services.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cat)}</td><td><input type="number" data-sp="${s.id}" value="${s.price}"></td><td><input type="checkbox" data-sa="${s.id}" ${s.active?'checked':''} style="width:auto"></td><td><button class="btn sm" data-ss="${s.id}">حفظ</button></td></tr>`).join('')}</table>
+<table><tr><th>المنطقة</th><th>مصاريف الانتقال (ج)</th><th>متاحة</th><th></th></tr>${o.areas.map(a=>`<tr><td>${esc(a.name)}</td><td><input type="number" data-af="${a.id}" value="${a.fee}"></td><td><input type="checkbox" data-aa="${a.id}" ${a.active?'checked':''} style="width:auto"></td><td><button class="btn sm" data-as="${a.id}">حفظ</button></td></tr>`).join('')}</table>`;
+$('#tms').onclick=async()=>{try{await api('/api/admin/settings',{teams:$('#tm').value});toast('اتحفظ')}catch(x){toast(x.message)}};
+document.querySelectorAll('[data-ss]').forEach(b=>b.onclick=async()=>{const i=b.dataset.ss;try{await api('/api/admin/services/'+i,{price:document.querySelector(`[data-sp="${i}"]`).value,active:document.querySelector(`[data-sa="${i}"]`).checked});toast('اتحفظ')}catch(x){toast(x.message)}});
+document.querySelectorAll('[data-as]').forEach(b=>b.onclick=async()=>{const i=b.dataset.as;try{await api('/api/admin/areas/'+i,{fee:document.querySelector(`[data-af="${i}"]`).value,active:document.querySelector(`[data-aa="${i}"]`).checked});toast('اتحفظ')}catch(x){toast(x.message)}})}
+boot();
+</script></body></html>
