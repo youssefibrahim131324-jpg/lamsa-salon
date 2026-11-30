@@ -11,7 +11,7 @@ async function api(u, b) { const r = await fetch(u, b ? { method: 'POST', header
 
 async function load() {
   D = await api('/api/site');
-  $('#demo').hidden = !D.demo;
+  { const dm = $('#demo'); if (dm) dm.hidden = true; }
   const cats = [...new Set(D.services.map(s => s.cat))]; cat = cat && cats.includes(cat) ? cat : cats[0];
   $('#tabs').innerHTML = cats.map(c => `<button type="button" class="tab ${c == cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { cat = b.dataset.c; load2(); });
@@ -37,7 +37,7 @@ async function refresh() {
   try {
     const q = await api('/api/quote', { serviceIds: [...picked], areaId: Number(areaId) });
     if (seq !== quoteSeq) return; last = q;
-    $('#calc').innerHTML = `<div><dt>الخدمات</dt><dd>${egp(q.subtotal)}</dd></div>${q.discount ? `<div style="color:#4c6a3f"><dt>خصم الباقة ${AR(q.pct)}٪</dt><dd>− ${egp(q.discount)}</dd></div>` : ''}<div><dt>الانتقال</dt><dd>${egp(q.fee)}</dd></div><div class="tot"><dt>الإجمالي التقديري</dt><dd>${egp(q.total)}</dd></div>`;
+    $('#calc').innerHTML = `<div><dt>الخدمات</dt><dd>${egp(q.subtotal)}</dd></div>${q.discount ? `<div style="color:#4c6a3f"><dt>خصم الباقة ${AR(q.pct)}٪</dt><dd>− ${egp(q.discount)}</dd></div>` : ''}<div><dt>الانتقال</dt><dd>${egp(q.fee)}</dd></div><div class="tot"><dt>الإجمالي</dt><dd>${egp(q.total)}</dd></div>`;
   } catch (e) { $('#calc').innerHTML = `<div class="err">${esc(e.message)}</div>`; last = null; }
   syncWins();
 }
@@ -63,7 +63,7 @@ $('#form').onsubmit = async (e) => {
     const r = await api('/api/request', { serviceIds: [...picked], areaId: Number($('#area').value), day, win, name: $('#f-name').value, phone: $('#f-phone').value, address: $('#f-addr').value, notes: $('#f-notes').value });
     const W = D.windows.find(w => w.id == r.win);
     $('#form').hidden = true; const dn = $('#done'); dn.hidden = false;
-    dn.innerHTML = `<svg class="okmark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" pathLength="1"/><path d="M20 33l8 8 17-18" pathLength="1"/></svg><h3>وصل طلبك</h3><p>رقم الطلب: <span class="ref">${esc(r.ref)}</span><button type="button" class="copy" id="cp">نسخ الرقم</button></p><p class="mut">ده طلب مبدئي مش حجز مؤكد. الفريق هيتصل بيكي يأكد الميعاد.</p><dl><div><dt>اليوم</dt><dd>${esc(dayName(r.day))} ${esc(dayNum(r.day))}</dd></div><div><dt>الفترة</dt><dd>${esc(W.label)} (${esc(W.range)})</dd></div><div><dt>الخدمات</dt><dd>${egp(r.subtotal)}</dd></div>${r.discount ? `<div><dt>خصم الباقة</dt><dd>− ${egp(r.discount)}</dd></div>` : ''}<div><dt>الانتقال</dt><dd>${egp(r.fee)}</dd></div><div><dt><b>الإجمالي التقديري</b></dt><dd><b>${egp(r.total)}</b></dd></div></dl><button class="btn" id="again">طلب جديد</button>`;
+    dn.innerHTML = `<svg class="okmark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" pathLength="1"/><path d="M20 33l8 8 17-18" pathLength="1"/></svg><h3>وصل طلبك</h3><p>رقم الطلب: <span class="ref">${esc(r.ref)}</span><button type="button" class="copy" id="cp">نسخ الرقم</button></p><p class="mut">ده طلب مبدئي مش حجز مؤكد. الفريق هيتصل بيكي يأكد الميعاد.</p><dl><div><dt>اليوم</dt><dd>${esc(dayName(r.day))} ${esc(dayNum(r.day))}</dd></div><div><dt>الفترة</dt><dd>${esc(W.label)} (${esc(W.range)})</dd></div><div><dt>الخدمات</dt><dd>${egp(r.subtotal)}</dd></div>${r.discount ? `<div><dt>خصم الباقة</dt><dd>− ${egp(r.discount)}</dd></div>` : ''}<div><dt>الانتقال</dt><dd>${egp(r.fee)}</dd></div><div><dt><b>الإجمالي</b></dt><dd><b>${egp(r.total)}</b></dd></div></dl><button class="btn" id="again">طلب جديد</button>`;
     dn.scrollIntoView({ behavior: 'smooth', block: 'center' });
     $('#cp').onclick = () => { navigator.clipboard?.writeText(r.ref).then(() => toast('اتنسخ رقم الطلب'), () => toast(r.ref)); }; steps();
     $('#again').onclick = () => { picked.clear(); day = win = null; $('#form').hidden = false; dn.hidden = true; ['#f-name', '#f-phone', '#f-addr', '#f-notes'].forEach(s => $(s).value = ''); load(); location.hash = '#ritual'; };
@@ -93,7 +93,7 @@ function steps() {
   document.querySelectorAll('#steps li').forEach((li, i) => { li.classList.toggle('ok', !!s[i]); li.classList.toggle('now', i == cur); });
   const items = ids(), tot = last ? egp(last.total) : '';
   $('#dock').hidden = !(document.body.classList.contains('past')) || $('#done').hidden === false;
-  $('#dk-s').textContent = items.length ? `${AR(items.length)} خدمة${last ? ' · الإجمالي التقديري' : ''}` : 'اختاري خدمة تبدأي بيها';
+  $('#dk-s').textContent = items.length ? `${AR(items.length)} خدمة${last ? ' · الإجمالي' : ''}` : 'اختاري خدمة تبدأي بيها';
   $('#dk-t').textContent = tot;
   $('#dk-b').textContent = cur < 0 ? 'ابعتي الطلب' : cur < 2 ? 'كمّلي' : cur == 2 ? 'اختاري الميعاد' : 'كمّلي بياناتك';
   $('#dk-b').dataset.go = cur < 0 ? 'send' : cur < 2 ? '#ritual' : '#when';

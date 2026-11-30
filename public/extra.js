@@ -17,8 +17,7 @@ nails: [['أدوات معقمة ومغلفة', 'Sealed sterilised tools'], ['ط�
 const T = {};
 const add = (ar, en) => { T[ar] = en; };
 [
-['لمسة | صالون وسبا لحد باب البيت (نسخة نموذجية)','Lamsa | Salon and spa at your door (sample version)'],
-['نسخة نموذجية · الأسعار والمناطق والمواعيد بيانات توضيحية والطلب هنا مش حجز مؤكد','Sample version · prices, areas and times are illustrative and a request is not a confirmed booking'],
+['لمسة | صالون وسبا لحد باب البيت','Lamsa | Salon and spa at your door'],
 ['لمسة','Lamsa'],['الخدمات','Services'],['إزاي بيشتغل','How it works'],['المناطق','Areas'],['أسئلة','FAQ'],['متابعة طلب','Track a request'],['اطلبي زيارة','Request a visit'],
 ['خطوات الطلب','Request steps'],['المنطقة','Area'],['الميعاد','Time'],['بياناتك','Your details'],
 ['صالون وسبا لحد باب البيت','Salon and spa at your door'],['ارتاحي،','Relax,'],['إحنا اللي','we are the ones'],['هنيجي.','coming to you.'],
@@ -33,7 +32,7 @@ const add = (ar, en) => { T[ar] = en; };
 ['طقسك','Your ritual'],['لسه ما اخترتيش حاجة.','Nothing chosen yet.'],['منطقتك','Your area'],['كمّلي: اختاري الفترة','Continue: choose a time window'],
 ['الفترة والعنوان','Time and address'],['الفترة طلب مبدئي. الفريق بيأكد معاكي الميعاد بالظبط على التليفون.','The time window is a preliminary request. The team confirms the exact time by phone.'],
 ['الاسم','Name'],['الموبايل','Mobile'],['العنوان بالتفصيل','Full address'],['ملاحظات (اختياري)','Notes (optional)'],['ابعتي الطلب','Send the request'],
-['ما فيش دفع دلوقتي. الحساب بيتم بعد الجلسة، والسعر المعروض تقديري للنسخة النموذجية.','No payment now. You pay after the session; the price shown is an estimate in this sample version.'],
+['ما فيش دفع دلوقتي. الحساب بيتم بعد الجلسة.','No payment now. You pay after the session.'],
 ['في بيتك، بوقتك،','At home, on your time,'],['من غير زحمة ولا مواصلات.','no traffic, no commute.'],['الفكرة','The idea'],['صالون كامل،','A full salon,'],['بس في أوضتك.','just in your room.'],
 ['من غير مواصلات ولا انتظار ولا زحمة. بنجيب الأدوات والزيوت والمنتجات، وإنتي بس تريحي.','No commute, no waiting, no crowds. We bring the tools, oils and products, you just relax.'],
 ['خدمة تختاري منها','services to choose from'],['اللي بنجيبه معانا','What we bring'],['كل حاجة جاهزة لحد باب بيتك.','Everything ready, right to your door.'],
@@ -43,11 +42,11 @@ const add = (ar, en) => { T[ar] = en; };
 ['أجواء هادية','A calm atmosphere'],['شموع وموسيقى خفيفة لو حابة، أو صمت تام.','Candles and soft music if you like, or complete silence.'],
 ['تختاري','You choose'],['الخدمات والمنطقة والفترة اللي تناسبك.','The services, area and time window that suit you.'],['تبعتي الطلب','You send the request'],['بتاخدي رقم طلب. ما فيش دفع مقدّم.','You get a request number. No deposit.'],
 ['نكلمك','We call you'],['الفريق بيتصل ويتفق معاكي على الميعاد النهائي.','The team calls and agrees the final time with you.'],['نيجيلك','We come to you'],['الجلسة في بيتك، والحساب بعدها.','The session is at your home, payment after.'],
-['المناطق ومصاريف الانتقال','Areas and travel fees'],['المناطق والمصاريف دي توضيحية في النسخة النموذجية.','Areas and fees here are illustrative in the sample version.'],
+['المناطق ومصاريف الانتقال','Areas and travel fees'],['اختاري منطقتك وشوفي مصاريف الانتقال.','Areas and fees here are illustrative in the sample version.'],
 ['أسئلة بتتسأل','Common questions'],['هل الطلب ده حجز مؤكد؟','Is this request a confirmed booking?'],['لا. الطلب مبدئي وبيحجز لك مكان في الفترة لحد ما الفريق يكلمك ويأكد أو يقترح بديل.','No. It is preliminary and holds a place in the window until the team calls to confirm or suggest an alternative.'],
 ['إزاي بيتحسب السعر؟','How is the price calculated?'],['مجموع الخدمات، ناقص خصم الباقة (٥٪ لخدمتين و١٠٪ لتلاتة أو أكتر)، زائد مصاريف الانتقال للمنطقة. الحساب بيتم في السيرفر، مش في الصفحة.','Services total, minus the bundle discount (5% for two, 10% for three or more), plus the area travel fee. It is calculated on the server, not the page.'],
 ['ليه مش كل الخدمات تنفع في فترة واحدة؟','Why can\u2019t every service fit one window?'],['لكل فترة مدة محددة. لو مدة خدماتك أطول من الفترة، الصفحة بتنبهك وتقترح فترة أطول.','Each window has a set length. If your services run longer, the page warns you and suggests a longer window.'],
-['الصور دي لفريقكم؟','Are these photos of your team?'],['لا. دي صور لتوضيح الشكل في النسخة النموذجية.','No. They are photos to show the look in the sample version.'],
+['الصور دي لفريقكم؟','Are these photos of your team?'],['صور توضيحية للشكل.','Illustrative photos of the look.'],
 ['جاهزة تريحي؟','Ready to relax?'],['دقيقتين وتبعتي طلبك.','Two minutes and your request is sent.'],['ابني طقسك دلوقتي','Build your ritual now'],['اعرفي حالته','Check its status'],
 ['دخول الإدارة','Admin login'],['لسه ما اخترتيش','Nothing yet'],['كمّلي','Continue'],['اسمك','Your name'],
 ['الشارع، رقم العمارة، الدور','Street, building number, floor'],['حساسية من منتج معين، تفضيلات…','Allergies, preferences…'],['رقم الطلب LM-XXXXXX','Request number LM-XXXXXX'],
@@ -61,9 +60,9 @@ const add = (ar, en) => { T[ar] = en; };
 ['ليلة هدوء','Quiet night'],['للتعب وشد الكتفين','For tiredness and tight shoulders'],['جاهزة للمناسبة','Event ready'],['شعر وأظافر في زيارة واحدة','Hair and nails in one visit'],['إشراقة سريعة','Quick glow'],
 ['مدينة نصر','Nasr City'],['مصر الجديدة','Heliopolis'],['المعادي','Maadi'],['التجمع الخامس','Fifth Settlement'],['الشيخ زايد','Sheikh Zayed'],['الزمالك','Zamalek'],
 ['اختاري المنطقة…','Choose an area…'],['اختاري المنطقة','Choose an area'],['اختاري الميعاد','Choose a time'],['اختاري اليوم والفترة','Choose day and window'],['كمّلي بياناتك','Complete your details'],['اختاري خدمة تبدأي بيها','Pick a service to start'],
-['اختاري خدمة واحدة على الأقل','Pick at least one service'],['اختاري خدمة والمنطقة عشان نحسب لك.','Pick a service and an area and we will calculate.'],['الإجمالي التقديري','Estimated total'],['الانتقال','Travel'],['اليوم','Day'],
+['اختاري خدمة واحدة على الأقل','Pick at least one service'],['اختاري خدمة والمنطقة عشان نحسب لك.','Pick a service and an area and we will calculate.'],['الإجمالي','Estimated total'],['الانتقال','Travel'],['اليوم','Day'],
 ['نسخ الرقم','Copy number'],['اتنسخ رقم الطلب','Request number copied'],['وصل طلبك','Your request arrived'],['طلب جديد','New request'],['صباحًا','Morning'],['بعد الظهر','Afternoon'],['مساءً','Evening'],
-['الاثنين','Monday'],['الثلاثاء','Tuesday'],['الأربعاء','Wednesday'],['الخميس','Thursday'],['الجمعة','Friday'],['السبت','Saturday'],['الأحد','Sunday'],['يناير','Jan'],['فبراير','Feb'],['مارس','Mar'],['أبريل','Apr'],['مايو','May'],['يونيو','Jun'],['يوليو','Jul'],['أغسطس','Aug'],['سبتمبر','Sep'],['أكتوبر','Oct'],['نوفمبر','Nov'],['ديسمبر','Dec'],['بعد خصم الباقة','after bundle discount'],['ساعتين تفرق في وشك','Two hours make a difference to your face'],['أقصر من مدة خدماتك','shorter than your services'],['أقرب فترة متاحة:','Soonest window:'],['اضغطي لاختيارها','tap to choose it'],['أقرب موعد','Soonest slot'],['ساعة','h'],['الخدمات','Services'],['اختاري يوم الأول','Pick a day first'],['المدة','Duration'],['نسخة نموذجية للعرض. الأسعار والمناطق والمواعيد توضيحية، ومفيش دفع أو تأكيد حجز حقيقي.','Sample version for display. Prices, areas and times are illustrative, with no real payment or booking confirmation.'],['تم الاختيار ✓','Selected ✓'],['مش عارفة تختاري؟','Not sure what to pick?'],['٣ أسئلة وهنقترح لك طقسك','Three questions and we suggest your ritual'],['الأماكن المتاحة في الأيام الجاية','Open spots across the next days'],['ابعتيه واتساب لصاحبتك','Share on WhatsApp'],['ترتيب زيارتك','Your visit, in order'],['جديد','New'],['تم التواصل','Contacted'],['ميعاد متفق عليه','Time agreed'],['اتنفذ','Completed'],['اعتذرنا','Declined'],['ملغي','Cancelled'],['ضيفي للطقس','Add to ritual'],['اتضافت','Added'],['تفاصيل','Details'],['اللي بتشمله الجلسة','Included'],['دقيقة','min'],['ج','EGP'],['إغلاق','Close']
+['الاثنين','Monday'],['الثلاثاء','Tuesday'],['الأربعاء','Wednesday'],['الخميس','Thursday'],['الجمعة','Friday'],['السبت','Saturday'],['الأحد','Sunday'],['يناير','Jan'],['فبراير','Feb'],['مارس','Mar'],['أبريل','Apr'],['مايو','May'],['يونيو','Jun'],['يوليو','Jul'],['أغسطس','Aug'],['سبتمبر','Sep'],['أكتوبر','Oct'],['نوفمبر','Nov'],['ديسمبر','Dec'],['بعد خصم الباقة','after bundle discount'],['ساعتين تفرق في وشك','Two hours make a difference to your face'],['أقصر من مدة خدماتك','shorter than your services'],['أقرب فترة متاحة:','Soonest window:'],['اضغطي لاختيارها','tap to choose it'],['أقرب موعد','Soonest slot'],['ساعة','h'],['الخدمات','Services'],['اختاري يوم الأول','Pick a day first'],['المدة','Duration'],['تم الاختيار ✓','Selected ✓'],['مش عارفة تختاري؟','Not sure what to pick?'],['٣ أسئلة وهنقترح لك طقسك','Three questions and we suggest your ritual'],['الأماكن المتاحة في الأيام الجاية','Open spots across the next days'],['ابعتيه واتساب لصاحبتك','Share on WhatsApp'],['ترتيب زيارتك','Your visit, in order'],['جديد','New'],['تم التواصل','Contacted'],['ميعاد متفق عليه','Time agreed'],['اتنفذ','Completed'],['اعتذرنا','Declined'],['ملغي','Cancelled'],['ضيفي للطقس','Add to ritual'],['اتضافت','Added'],['تفاصيل','Details'],['اللي بتشمله الجلسة','Included'],['دقيقة','min'],['ج','EGP'],['إغلاق','Close']
 ].forEach(([a, b]) => add(a, b));
 const RX = [
 [/^المدة (\S+) دقيقة$/, (m) => `Duration ${m[1]} min`],[/^(\S+) دقيقة$/, m => `${m[1]} min`],[/^(\S+) خدمة$/, m => `${m[1]} services`],[/^(\S+) ج$/, m => `${m[1]} EGP`],
@@ -90,7 +89,7 @@ function hero() { const h = document.querySelector('h1'); if (!h) return; if (la
 function apply() {
   if (busy) return; busy = true;
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl'; document.documentElement.classList.toggle('en', lang === 'en');
-  if (lang === 'en') { if (!document.documentElement.dataset.t) document.documentElement.dataset.t = document.title; document.title = 'Lamsa | Salon and spa at your door (sample version)'; } else if (document.documentElement.dataset.t) document.title = document.documentElement.dataset.t;
+  if (lang === 'en') { if (!document.documentElement.dataset.t) document.documentElement.dataset.t = document.title; document.title = 'Lamsa | Salon and spa at your door'; } else if (document.documentElement.dataset.t) document.title = document.documentElement.dataset.t;
   hero(); walk(document.body); const b = $('#langbtn'); if (b) b.textContent = lang === 'en' ? 'العربية' : 'EN'; busy = false;
 }
 function setLang(l) { lang = l; localStorage.setItem('lamsa-lang', l); apply(); }

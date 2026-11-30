@@ -61,7 +61,7 @@ function card() {
   x.strokeStyle = '#decdb9'; x.setLineDash([10, 10]); x.beginPath(); x.moveTo(130, H - 330); x.lineTo(W - 130, H - 330); x.stroke(); x.setLineDash([]);
   x.fillStyle = '#7a6a60'; x.font = '400 34px Readex, sans-serif'; x.fillText(`${t} ${en ? 'min' : 'دقيقة'}${pct ? ' · ' + (en ? 'bundle -' : 'خصم ') + pct + '%' : ''}`, ax, H - 270);
   x.fillStyle = '#8f3f2d'; x.font = '700 96px Amiri'; x.fillText(`${Math.round(sub * (100 - pct) / 100).toLocaleString('en-US')} ${en ? 'EGP' : 'ج'}`, ax, H - 185);
-  x.fillStyle = '#7a6a60'; x.font = '400 26px Readex, sans-serif'; x.fillText(en ? 'Estimate before travel · sample version' : 'تقدير قبل الانتقال · نسخة نموذجية', ax, H - 112);
+  x.fillStyle = '#7a6a60'; x.font = '400 26px Readex, sans-serif'; x.fillText(en ? 'Salon and spa at your door' : 'صالون وسبا لحد باب البيت', ax, H - 112);
   const a = document.createElement('a'); a.download = 'lamsa-ritual.png'; a.href = c.toDataURL('image/png'); a.click();
 }
 function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
