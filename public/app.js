@@ -123,7 +123,7 @@ document.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (D) { cat 
 (() => { const art = document.querySelector('.h2-art'); if (!art || matchMedia('(pointer:coarse)').matches) return; document.querySelector('.hero2').addEventListener('mousemove', e => { const r = innerWidth, x = (e.clientX / r - .5), y = (e.clientY / innerHeight - .5); art.style.transform = `perspective(1200px) rotateY(${(-x * 6).toFixed(2)}deg) rotateX(${(y * 4).toFixed(2)}deg)`; }); })();
 // ---- v4: motion
 (() => {
-  const h1 = document.querySelector('.hero2 h1'); let k = 0;
+  const h1 = document.querySelector('.hero2 h1'); let k = 0; if (!h1) return;
   h1.innerHTML = h1.innerHTML.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : (/^\s/.test(t) ? ' ' : '') + t.trim().split(' ').filter(Boolean).map(w => `<span class="w" style="animation-delay:${(k++ * .12 + .1).toFixed(2)}s">${w}</span>`).join(' ') + (/\s$/.test(t) ? ' ' : '')).join('');
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js-rv');
